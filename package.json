@@ -1,0 +1,20 @@
+{
+  "name": "premiere-pro-2019-mcp",
+  "version": "1.0.0",
+  "description": "Local Model Context Protocol (MCP) server and CEP bridge for Adobe Premiere Pro CC 2019 (v13.x) on Windows",
+  "main": "mcp-server/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node mcp-server/index.js",
+    "test": "node --test tests/validation.test.js tests/bridge.test.js",
+    "install-cep": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1",
+    "diagnose": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/diagnose.ps1",
+    "uninstall-cep": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall.ps1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.27.1"
+  },
+  "license": "MIT"
+}
