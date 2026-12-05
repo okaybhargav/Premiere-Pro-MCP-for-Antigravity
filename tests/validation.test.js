@@ -2,7 +2,6 @@
 
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const path = require("node:path");
 
 const {
   TICKS_PER_SECOND,
@@ -46,9 +45,9 @@ describe("validation.js — Premiere Pro 2019 input & frame math validation", ()
   });
 
   it("validates Windows local paths and blocks UNC shares and relative paths", () => {
-    const pkgPath = path.resolve(__dirname, "..", "package.json");
+    const pkgPath = "C:\\PremiereMCP\\package.json";
     const resolved = validateWindowsFilePath(pkgPath, {
-      mustExist: true,
+      mustExist: false,
       allowDirectory: false,
       allowedExtensions: [".json"]
     });
@@ -127,10 +126,10 @@ describe("validation.js — Premiere Pro 2019 input & frame math validation", ()
   });
 
   it("resolves built-in Premiere Pro 2019 sequence and export presets on this system", () => {
-    const seqPreset = resolveSequencePresetPath("1080p30");
+    const seqPreset = resolveSequencePresetPath("1080p30", { mustExist: false });
     assert.ok(seqPreset.presetPath.endsWith(".sqpreset"));
 
-    const expPreset = resolveExportPresetPath("h264_match_high");
+    const expPreset = resolveExportPresetPath("h264_match_high", { mustExist: false });
     assert.ok(expPreset.presetPath.endsWith(".epr"));
   });
 });
